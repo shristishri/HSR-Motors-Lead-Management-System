@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSR Motors - Lead Management System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-car-side"></i>
+                    <span>HSR Motors</span>
+                </div>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="#" class="nav-item" data-screen="dashboard">
+                    <i class="fas fa-chart-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item active" data-screen="lead-management">
+                    <i class="fas fa-users-gear"></i>
+                    <span>Lead Management</span>
+                </a>
+                <a href="#" class="nav-item" data-screen="lead-listing">
+                    <i class="fas fa-list"></i>
+                    <span>Lead Listing</span>
+                </a>
+                <a href="#" class="nav-item" data-screen="lead-details">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Lead Details</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <h1 id="page-title">Lead Management</h1>
+                    <p id="page-subtitle">Manage leads, assign tasks, and track follow-ups</p>
+                </div>
+                <div class="header-right">
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://images.pexels.com/photos/614810/pexels-photo-614810.jpeg?auto=compress&cs=tinysrgb&w=50&h=50&fit=crop&crop=face" alt="User">
+                        <div class="user-info">
+                            <span class="user-name">Sarah Johnson</span>
+                            <span class="user-role">Sales Manager</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Screen Content -->
+            <div class="screen-content">
+                <!-- Dashboard Screen -->
+                <div id="dashboard-screen" class="screen">
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>1,234</h3>
+                                <p>Total Leads</p>
+                                <span class="stat-change positive">+12% this month</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>89</h3>
+                                <p>Conversions</p>
+                                <span class="stat-change positive">+8% this month</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>$2.4M</h3>
+                                <p>Pipeline Value</p>
+                                <span class="stat-change positive">+15% this month</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-percentage"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>7.2%</h3>
+                                <p>Conversion Rate</p>
+                                <span class="stat-change neutral">-2% this month</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-charts">
+                        <div class="chart-container">
+                            <div class="chart-header">
+                                <h3>Lead Performance</h3>
+                                <select class="chart-filter">
+                                    <option>Last 30 days</option>
+                                    <option>Last 90 days</option>
+                                    <option>Last year</option>
+                                </select>
+                            </div>
+                            <div class="chart-placeholder">
+                                <div class="chart-bar" style="height: 60%"></div>
+                                <div class="chart-bar" style="height: 80%"></div>
+                                <div class="chart-bar" style="height: 45%"></div>
+                                <div class="chart-bar" style="height: 90%"></div>
+                                <div class="chart-bar" style="height: 75%"></div>
+                                <div class="chart-bar" style="height: 65%"></div>
+                                <div class="chart-bar" style="height: 85%"></div>
+                            </div>
+                        </div>
+
+                        <div class="recent-activity">
+                            <h3>Recent Activity</h3>
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-phone"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <p><strong>John Smith</strong> called lead #2847</p>
+                                        <span class="activity-time">2 minutes ago</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-user-plus"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <p>New lead assigned to <strong>Maria Garcia</strong></p>
+                                        <span class="activity-time">15 minutes ago</span>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <p>Lead #2845 marked as <strong>Converted</strong></p>
+                                        <span class="activity-time">1 hour ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lead Management Screen (Primary) -->
+                <div id="lead-management-screen" class="screen active">
+                    <div class="lead-management-header">
+                        <div class="lead-search">
+                            <i class="fas fa-search"></i>
+                            <input type="text" placeholder="Search leads..." id="lead-search-input">
+                        </div>
+                        <div class="lead-filters">
+                            <select id="status-filter">
+                                <option value="">All Status</option>
+                                <option value="new">New</option>
+                                <option value="contacted">Contacted</option>
+                                <option value="qualified">Qualified</option>
+                                <option value="proposal">Proposal Sent</option>
+                                <option value="converted">Converted</option>
+                            </select>
+                            <select id="assigned-filter">
+                                <option value="">All Assignees</option>
+                                <option value="john">John Smith</option>
+                                <option value="maria">Maria Garcia</option>
+                                <option value="david">David Chen</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" id="add-lead-btn">
+                            <i class="fas fa-plus"></i>
+                            Add Lead
+                        </button>
+                    </div>
+
+                    <div class="lead-management-content">
+                        <div class="leads-grid">
+                            <div class="lead-card" data-lead-id="2847">
+                                <div class="lead-card-header">
+                                    <div class="lead-info">
+                                        <h4>Michael Thompson</h4>
+                                        <p>michael.thompson@email.com</p>
+                                        <span class="lead-phone">(555) 123-4567</span>
+                                    </div>
+                                    <div class="lead-status">
+                                        <span class="status-badge qualified">Qualified</span>
+                                    </div>
+                                </div>
+                                <div class="lead-card-body">
+                                    <div class="lead-details">
+                                        <div class="detail-item">
+                                            <i class="fas fa-car"></i>
+                                            <span>2024 BMW X5 - $65,000</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <i class="fas fa-user-tie"></i>
+                                            <span>Assigned to: John Smith</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <i class="fas fa-calendar"></i>
+                                            <span>Next Follow-up: Dec 22, 2024</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <i class="fas fa-star"></i>
+                                            <span>Score: 85/100</span>
+                                        </div>
+                                    </div>
+                                    <div class="lead-actions">
+                                        <button class="action-btn" onclick="callLead(2847)">
+                                            <i class="fas fa-phone"></i>
+                                        </button>
+                                        <button class="action-btn" onclick="emailLead(2847)">
+                                            <i class="fas fa-envelope"></i>
+                                        </button>
+                                        <button class="action-btn" onclick="addNote(2847)">
+                                            <i class="fas fa-sticky-note"></i>
+                                        </button>
+                                        <button class="action-btn" onclick="setReminder(2847)">
+                                            <i class="fas fa-bell"></i>
+                                        </button>
+                                        <button class="action-btn primary" onclick="manageLead(2847)">
+                                            <i class="fas fa-cog"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="lead-card" data-lead-id="2848">
+                                <div class="lead-card-header">
+                                    <div class="lead-info">
+                                        <h4>Sarah Wilson</h4>
+                                        <p>sarah.wilson@email.com</p>
+                                        <span class="lead-phone">(555) 987-6543</span>
+                                    </div>
+                                    <div class="lead-status">
+                                        <span class="status-badge contacted">Contacted</span>
+                                    </div>
+                                </div>
+                                <div class="lead-card-body">
+                                    <div class="lead-details">
+                                        <div class="detail-item">
+                                            <i class="fas fa-car"></i>
+                                            <span>2024 Mercedes C-Class - $55,000</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <i class="fas fa-user-tie"></i>
+                                            <span>Assigned to: Maria Garcia</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <i class="fas fa-calendar"></i>
+                                            <span>Next Follow-up: Dec 20, 2024</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <i class="fas fa-star"></i>
+                                            <span>Score: 72/100</span>
+                                        </div>
+                                    </div>
+                                    <div class="lead-actions">
+                                        <button class="action-btn" onclick="callLead(2848)">
+                                            <i class="fas fa-phone"></i>
+                                        </button>
+                                        <button class="action-btn" onclick="emailLead(2848)">
+                                            <i class="fas fa-envelope"></i>
+                                        </button>
+                                        <button class="action-btn" onclick="addNote(2848)">
+                                            <i class="fas fa-sticky-note"></i>
+                                        </button>
+                                        <button class="action-btn" onclick="setReminder(2848)">
+                                            <i class="fas fa-bell"></i>
+                                        </button>
+                                        <button class="action-btn primary" onclick="manageLead(2848)">
+                                            <i class="fas fa-cog"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="lead-card" data-lead-id="2849">
+                                <div class="lead-card-header">
+                                    <div class="lead-info">
+                                        <h4>Robert Davis</h4>
+                                        <p>robert.davis@email.com</p>
+                                        <span class="lead-phone">(555) 456-7890</span>
+                                    </div>
+                                    <div class="lead-status">
+                                        <span class="status-badge new">New</span>
+                                    </div>
+                                </div>
+                                <div class="lead-card-body">
+                                    <div class="lead-details">
+                                        <div class="detail-item">
+                                            <i class="fas fa-car"></i>
+                                            <span>2024 Audi Q7 - $75,000</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <i class="fas fa-user-tie"></i>
+                                            <span>Unassigned</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <i class="fas fa-calendar"></i>
+                                            <span>Created: Dec 18, 2024</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <i class="fas fa-star"></i>
+                                            <span>Score: 90/100</span>
+                                        </div>
+                                    </div>
+                                    <div class="lead-actions">
+                                        <button class="action-btn" onclick="callLead(2849)">
+                                            <i class="fas fa-phone"></i>
+                                        </button>
+                                        <button class="action-btn" onclick="emailLead(2849)">
+                                            <i class="fas fa-envelope"></i>
+                                        </button>
+                                        <button class="action-btn" onclick="addNote(2849)">
+                                            <i class="fas fa-sticky-note"></i>
+                                        </button>
+                                        <button class="action-btn" onclick="setReminder(2849)">
+                                            <i class="fas fa-bell"></i>
+                                        </button>
+                                        <button class="action-btn primary" onclick="manageLead(2849)">
+                                            <i class="fas fa-cog"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="lead-card" data-lead-id="2850">
+                                <div class="lead-card-header">
+                                    <div class="lead-info">
+                                        <h4>Jennifer Lee</h4>
+                                        <p>jennifer.lee@email.com</p>
+                                        <span class="lead-phone">(555) 321-9876</span>
+                                    </div>
+                                    <div class="lead-status">
+                                        <span class="status-badge proposal">Proposal Sent</span>
+                                    </div>
+                                </div>
+                                <div class="lead-card-body">
+                                    <div class="lead-details">
+                                        <div class="detail-item">
+                                            <i class="fas fa-car"></i>
+                                            <span>2024 Lexus RX - $60,000</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <i class="fas fa-user-tie"></i>
+                                            <span>Assigned to: David Chen</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <i class="fas fa-calendar"></i>
+                                            <span>Next Follow-up: Dec 21, 2024</span>
+                                        </div>
+                                        <div class="detail-item">
+                                            <i class="fas fa-star"></i>
+                                            <span>Score: 88/100</span>
+                                        </div>
+                                    </div>
+                                    <div class="lead-actions">
+                                        <button class="action-btn" onclick="callLead(2850)">
+                                            <i class="fas fa-phone"></i>
+                                        </button>
+                                        <button class="action-btn" onclick="emailLead(2850)">
+                                            <i class="fas fa-envelope"></i>
+                                        </button>
+                                        <button class="action-btn" onclick="addNote(2850)">
+                                            <i class="fas fa-sticky-note"></i>
+                                        </button>
+                                        <button class="action-btn" onclick="setReminder(2850)">
+                                            <i class="fas fa-bell"></i>
+                                        </button>
+                                        <button class="action-btn primary" onclick="manageLead(2850)">
+                                            <i class="fas fa-cog"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lead Listing Screen -->
+                <div id="lead-listing-screen" class="screen">
+                    <div class="listing-controls">
+                        <div class="listing-filters">
+                            <input type="text" placeholder="Search leads..." class="search-input">
+                            <select class="filter-select">
+                                <option>All Status</option>
+                                <option>New</option>
+                                <option>Contacted</option>
+                                <option>Qualified</option>
+                                <option>Proposal Sent</option>
+                                <option>Converted</option>
+                            </select>
+                            <select class="filter-select">
+                                <option>All Sources</option>
+                                <option>Website</option>
+                                <option>Referral</option>
+                                <option>Social Media</option>
+                                <option>Advertisement</option>
+                            </select>
+                        </div>
+                        <div class="listing-actions">
+                            <button class="btn btn-secondary">
+                                <i class="fas fa-download"></i>
+                                Export
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-plus"></i>
+                                Add Lead
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="leads-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>
+                                        <input type="checkbox">
+                                    </th>
+                                    <th>Lead Name</th>
+                                    <th>Contact</th>
+                                    <th>Vehicle Interest</th>
+                                    <th>Status</th>
+                                    <th>Assigned To</th>
+                                    <th>Score</th>
+                                    <th>Last Activity</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><input type="checkbox"></td>
+                                    <td>
+                                        <div class="lead-name">
+                                            <strong>Michael Thompson</strong>
+                                            <span class="lead-id">#2847</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="contact-info">
+                                            <div>michael.thompson@email.com</div>
+                                            <div>(555) 123-4567</div>
+                                        </div>
+                                    </td>
+                                    <td>2024 BMW X5 - $65,000</td>
+                                    <td><span class="status-badge qualified">Qualified</span></td>
+                                    <td>John Smith</td>
+                                    <td><span class="score-badge high">85</span></td>
+                                    <td>2 hours ago</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="action-btn small"><i class="fas fa-eye"></i></button>
+                                            <button class="action-btn small"><i class="fas fa-edit"></i></button>
+                                            <button class="action-btn small"><i class="fas fa-phone"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox"></td>
+                                    <td>
+                                        <div class="lead-name">
+                                            <strong>Sarah Wilson</strong>
+                                            <span class="lead-id">#2848</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="contact-info">
+                                            <div>sarah.wilson@email.com</div>
+                                            <div>(555) 987-6543</div>
+                                        </div>
+                                    </td>
+                                    <td>2024 Mercedes C-Class - $55,000</td>
+                                    <td><span class="status-badge contacted">Contacted</span></td>
+                                    <td>Maria Garcia</td>
+                                    <td><span class="score-badge medium">72</span></td>
+                                    <td>5 hours ago</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="action-btn small"><i class="fas fa-eye"></i></button>
+                                            <button class="action-btn small"><i class="fas fa-edit"></i></button>
+                                            <button class="action-btn small"><i class="fas fa-phone"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><input type="checkbox"></td>
+                                    <td>
+                                        <div class="lead-name">
+                                            <strong>Robert Davis</strong>
+                                            <span class="lead-id">#2849</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="contact-info">
+                                            <div>robert.davis@email.com</div>
+                                            <div>(555) 456-7890</div>
+                                        </div>
+                                    </td>
+                                    <td>2024 Audi Q7 - $75,000</td>
+                                    <td><span class="status-badge new">New</span></td>
+                                    <td>Unassigned</td>
+                                    <td><span class="score-badge high">90</span></td>
+                                    <td>1 day ago</td>
+                                    <td>
+                                        <div class="table-actions">
+                                            <button class="action-btn small"><i class="fas fa-eye"></i></button>
+                                            <button class="action-btn small"><i class="fas fa-edit"></i></button>
+                                            <button class="action-btn small"><i class="fas fa-phone"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Lead Details Screen -->
+                <div id="lead-details-screen" class="screen">
+                    <div class="lead-details-header">
+                        <div class="lead-profile">
+                            <div class="lead-avatar">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <div class="lead-info">
+                                <h2>Michael Thompson</h2>
+                                <p>michael.thompson@email.com</p>
+                                <span class="lead-phone">(555) 123-4567</span>
+                                <div class="lead-meta">
+                                    <span class="status-badge qualified">Qualified</span>
+                                    <span class="score-badge high">Score: 85/100</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lead-actions-header">
+                            <button class="btn btn-secondary">
+                                <i class="fas fa-phone"></i>
+                                Call
+                            </button>
+                            <button class="btn btn-secondary">
+                                <i class="fas fa-envelope"></i>
+                                Email
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-edit"></i>
+                                Edit Lead
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lead-details-content">
+                        <div class="details-left">
+                            <div class="details-section">
+                                <h3>Contact Information</h3>
+                                <div class="detail-grid">
+                                    <div class="detail-item">
+                                        <label>Full Name</label>
+                                        <span>Michael Thompson</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>Email</label>
+                                        <span>michael.thompson@email.com</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>Phone</label>
+                                        <span>(555) 123-4567</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>Address</label>
+                                        <span>123 Main St, City, State 12345</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="details-section">
+                                <h3>Vehicle Interest</h3>
+                                <div class="detail-grid">
+                                    <div class="detail-item">
+                                        <label>Vehicle</label>
+                                        <span>2024 BMW X5</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>Price Range</label>
+                                        <span>$60,000 - $70,000</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>Financing</label>
+                                        <span>Pre-approved</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>Trade-in</label>
+                                        <span>2020 BMW X3 - $35,000</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="details-section">
+                                <h3>Lead Information</h3>
+                                <div class="detail-grid">
+                                    <div class="detail-item">
+                                        <label>Lead Source</label>
+                                        <span>Website</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>Assigned To</label>
+                                        <span>John Smith</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>Created Date</label>
+                                        <span>Dec 15, 2024</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <label>Last Contact</label>
+                                        <span>Dec 18, 2024</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="details-right">
+                            <div class="activity-timeline">
+                                <h3>Activity Timeline</h3>
+                                <div class="timeline">
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">
+                                            <i class="fas fa-phone"></i>
+                                        </div>
+                                        <div class="timeline-content">
+                                            <h4>Phone Call</h4>
+                                            <p>Discussed BMW X5 features and financing options. Very interested in test drive.</p>
+                                            <span class="timeline-time">Dec 18, 2024 - 2:30 PM</span>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">
+                                            <i class="fas fa-envelope"></i>
+                                        </div>
+                                        <div class="timeline-content">
+                                            <h4>Email Sent</h4>
+                                            <p>Sent brochure and pricing information for BMW X5.</p>
+                                            <span class="timeline-time">Dec 17, 2024 - 10:15 AM</span>
+                                        </div>
+                                    </div>
+                                    <div class="timeline-item">
+                                        <div class="timeline-marker">
+                                            <i class="fas fa-user-plus"></i>
+                                        </div>
+                                        <div class="timeline-content">
+                                            <h4>Lead Created</h4>
+                                            <p>Lead submitted through website contact form.</p>
+                                            <span class="timeline-time">Dec 15, 2024 - 3:45 PM</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="notes-section">
+                                <h3>Notes</h3>
+                                <div class="notes-list">
+                                    <div class="note-item">
+                                        <div class="note-header">
+                                            <strong>John Smith</strong>
+                                            <span>Dec 18, 2024</span>
+                                        </div>
+                                        <p>Customer is very serious about purchase. Mentioned wife needs to see the vehicle first. Scheduling test drive for this weekend.</p>
+                                    </div>
+                                    <div class="note-item">
+                                        <div class="note-header">
+                                            <strong>John Smith</strong>
+                                            <span>Dec 16, 2024</span>
+                                        </div>
+                                        <p>Initial contact made. Customer interested in luxury SUV. Budget approved by finance department.</p>
+                                    </div>
+                                </div>
+                                <div class="add-note">
+                                    <textarea placeholder="Add a new note..."></textarea>
+                                    <button class="btn btn-primary">Add Note</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Lead Management Modal -->
+    <div id="lead-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Manage Lead</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="modal-section">
+                    <h4>Update Status</h4>
+                    <select id="modal-status" class="form-input">
+                        <option value="new">New</option>
+                        <option value="contacted">Contacted</option>
+                        <option value="qualified">Qualified</option>
+                        <option value="proposal">Proposal Sent</option>
+                        <option value="converted">Converted</option>
+                        <option value="lost">Lost</option>
+                    </select>
+                </div>
+                
+                <div class="modal-section">
+                    <h4>Assign To</h4>
+                    <select id="modal-assignee" class="form-input">
+                        <option value="">Select Assignee</option>
+                        <option value="john">John Smith</option>
+                        <option value="maria">Maria Garcia</option>
+                        <option value="david">David Chen</option>
+                    </select>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Add Note</h4>
+                    <textarea id="modal-note" placeholder="Enter note..." class="form-textarea"></textarea>
+                </div>
+
+                <div class="modal-section">
+                    <h4>Set Reminder</h4>
+                    <div class="reminder-inputs">
+                        <input type="date" id="modal-reminder-date" class="form-input">
+                        <input type="time" id="modal-reminder-time" class="form-input">
+                        <select id="modal-reminder-type" class="form-input">
+                            <option value="call">Call</option>
+                            <option value="email">Email</option>
+                            <option value="meeting">Meeting</option>
+                            <option value="follow-up">Follow-up</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="modal-cancel">Cancel</button>
+                <button class="btn btn-primary" id="modal-save">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
